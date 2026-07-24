@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Basel Alkhadher",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -201.78,
+      "left": -187.43,
+      "attrs": {}
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -482, "left": -61.6, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -224.6,
+      "left": -719.8,
+      "rotate": 270,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 36.4, "left": 96, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -330,
+      "left": -245.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -330,
+      "left": -341.8,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-22.8", "v158.5" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-42", "v139.2" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-297.6", "v-67.1" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h-288", "v-48" ] ],
+    [ "servo1:PWM", "esp:18", "green", [ "h-307.2", "v-182.2" ] ],
+    [ "lcd1:SDA", "esp:12", "#8f4814", [ "h-13.2", "v120.2", "h192" ] ],
+    [ "lcd1:SCL", "esp:13", "cyan", [ "h-22.8", "v120.3", "h384.05" ] ],
+    [ "keypad1:R1", "esp:35", "blue", [ "v0" ] ],
+    [ "keypad1:R2", "esp:36", "blue", [ "v0" ] ],
+    [ "keypad1:R3", "esp:37", "blue", [ "v67.2", "h-153.9" ] ],
+    [ "keypad1:R4", "esp:38", "blue", [ "v0" ] ],
+    [ "keypad1:C1", "esp:39", "green", [ "v0" ] ],
+    [ "keypad1:C2", "esp:40", "green", [ "v38.4", "h-182.4" ] ],
+    [ "keypad1:C3", "esp:41", "green", [ "v0" ] ],
+    [ "keypad1:C4", "esp:42", "green", [ "v0" ] ],
+    [ "led1:A", "esp:7", "yellow", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led2:A", "esp:6", "violet", [ "v0" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
