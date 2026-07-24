@@ -1,0 +1,342 @@
+[
+    {
+        "id": "8be65648b72a9c96",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "782bfdad51b778a5",
+        "type": "trigger",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "op1": "access granted",
+        "op2": "",
+        "op1type": "str",
+        "op2type": "nul",
+        "duration": "250",
+        "extend": false,
+        "overrideDelay": true,
+        "units": "ms",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 280,
+        "y": 220,
+        "wires": [
+            [
+                "c2619a5e4cfe85ee",
+                "6eafb89f49302e2d",
+                "733448f755b7eec3",
+                "afd69942e24dc898"
+            ]
+        ]
+    },
+    {
+        "id": "66f4390d6f837f6f",
+        "type": "switch",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "5353",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 90,
+        "y": 280,
+        "wires": [
+            [
+                "782bfdad51b778a5"
+            ],
+            [
+                "0f2a58e95988e43b"
+            ]
+        ],
+        "outputLabels": [
+            "access granted",
+            "access denied"
+        ]
+    },
+    {
+        "id": "0f2a58e95988e43b",
+        "type": "trigger",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "op1": "access denied",
+        "op2": "",
+        "op1type": "str",
+        "op2type": "nul",
+        "duration": "250",
+        "extend": false,
+        "overrideDelay": true,
+        "units": "ms",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 260,
+        "y": 360,
+        "wires": [
+            [
+                "c2619a5e4cfe85ee",
+                "6eafb89f49302e2d",
+                "733448f755b7eec3",
+                "afd69942e24dc898"
+            ]
+        ]
+    },
+    {
+        "id": "9b92c08ed205cf11",
+        "type": "ui_text_input",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "label": "",
+        "tooltip": "",
+        "group": "bef3215b740e0b6a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "password",
+        "delay": 300,
+        "topic": "payload",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 160,
+        "y": 160,
+        "wires": [
+            [
+                "66f4390d6f837f6f"
+            ]
+        ]
+    },
+    {
+        "id": "41e79cea9d0d5839",
+        "type": "mqtt in",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "topic": "basel/pot1/safe/cmd",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "7ac131e1d79a5f7e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 80,
+        "wires": [
+            [
+                "9b92c08ed205cf11"
+            ]
+        ]
+    },
+    {
+        "id": "c2619a5e4cfe85ee",
+        "type": "mqtt out",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "topic": "basel/pot1/safe/event",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "7ac131e1d79a5f7e",
+        "x": 460,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "b020762b3ef87394",
+        "type": "mqtt in",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "topic": "door/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "7ac131e1d79a5f7e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f2a7cba9a5d91d56",
+        "type": "comment",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "info": "recieve the password from the user interface and send it to node-red\n",
+        "x": 120,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "254a946de2d851b9",
+        "type": "comment",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "info": "passed on the recieved password, and the condition given in it. this node states if the password is real or no. then it sends a command to the trigger node, whether on or off",
+        "x": 80,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "055a50bd9dc756ce",
+        "type": "comment",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "info": "the trigger node is the one that controls the outputted value from the switch node to the mqtt out \n",
+        "x": 260,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "8d620e0a2e947a1f",
+        "type": "comment",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "info": "the mqtt out sends the final value  to the ide program",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "2324c12772d7c1fc",
+        "type": "comment",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "info": "here we should creat a code on the ide to recive the value from [house/door] mqtt out. the servo motor then should work accordingly\nthen at the finale, another mqtt in node with a [door/status] should take the servo state from the ide\n (with a code to specify which angle is considered open, \nand which one is off). then the mqtt in node will send a vlaue to the text_ui to show that the door is opened or not.",
+        "x": 100,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "6eafb89f49302e2d",
+        "type": "ui_text_input",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "label": "door status",
+        "tooltip": "",
+        "group": "bef3215b740e0b6a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 330,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "733448f755b7eec3",
+        "type": "file",
+        "z": "8be65648b72a9c96",
+        "name": "",
+        "filename": "\"D:\\downloads\\door history\\door history.txt\"",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 730,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "afd69942e24dc898",
+        "type": "debug",
+        "z": "8be65648b72a9c96",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "bef3215b740e0b6a",
+        "type": "ui_group",
+        "name": "main door",
+        "tab": "5bfef63ead7fb8a0",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7ac131e1d79a5f7e",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "5bfef63ead7fb8a0",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
